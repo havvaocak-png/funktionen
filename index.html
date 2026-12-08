@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funktionen und Gleichungen üben</title>
+<meta name="claude:search" content="Interaktive Lern- und Übungsseite für Klasse 10 zu linearen und quadratischen Funktionen und Gleichungen. Zu jedem Thema lesen Schüler zuerst eine kurze Lernkarte mit beweglichen Graphen und lösen direkt danach 28 passende Übungen in drei Teilen mit Tipps und sehen ihren Fortschritt. Die Seite sieht aus wie ein kariertes Mathe-Heft und zeigen am Ende eine Ergebniskarte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, klar, ermutigend – für schwächere Schüler
+   IDEA: ein kariertes Mathe-Heft, in dem die Lehrkraft mit Rotstift korrigiert
+   PICTURE: bewegliche Graphen (Gerade, Parabel) und Aufgabenkarten auf Karopapier
+   COLOUR and TYPE: Heft-Weiß, Füller-Blau, Rotstift-Rot, Grün für richtig; Lexend
+   LAYOUT: Kopfband mit Name und Fortschritt, Reiter Lernen/Üben/Ergebnis, eine Spalte Karten */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfe,#0f1426);--ink:light-dark(#18203a,#e6e9f4);--mute:light-dark(#4d5878,#a9b2cf);--blue:light-dark(#2343b5,#9bb0ff);--red:light-dark(#c8323b,#ff8a90);--green:light-dark(#1b7547,#62d79c);--card:light-dark(#ffffff,#161d36);--line:light-dark(#d5dcea,#2c365a);--soft:light-dark(#eef2fb,#1c2546);--grid:light-dark(#e6ebf6,#161f3d);--gold:light-dark(#fff4cc,#3a3214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 'Lexend',system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
+.m{white-space:nowrap;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.head{background:var(--blue);color:light-dark(#fff,#0f1426);padding:26px 0 8px}
+.head h1{font-size:clamp(26px,4.4vw,40px);font-weight:700}
+.head p{margin:6px 0 16px;max-width:62ch;opacity:.92}
+.who{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.who label{font-weight:600}
+.who input{min-height:44px;border-radius:10px;border:2px solid transparent;padding:6px 12px;width:min(280px,100%);background:light-dark(#fff,#e6e9f4);color:#18203a}
+.who input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.prog{flex:1;min-width:200px;display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:12px;border-radius:8px;background:light-dark(rgba(255,255,255,.3),rgba(15,20,38,.3));overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+.save{font-size:14px;opacity:.9;width:100%}
+.resb{min-height:44px;border-radius:12px;padding:8px 18px;border:0;background:var(--gold);color:#18203a;font-weight:700;cursor:pointer}
+.resb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.leave{background:light-dark(#fbe3e4,#3a1a1f);color:var(--red);font-weight:700;font-size:14px;padding:6px 10px;border-radius:10px;white-space:nowrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a{padding:12px 20px;border-radius:12px 12px 0 0;color:inherit;text-decoration:none;font-weight:600;background:light-dark(rgba(255,255,255,.18),rgba(15,20,38,.2))}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabs a:focus-visible{outline:3px solid var(--gold)}
+</style>
+<header class="head">
+<div class="wrap">
+<h1>Lineare und quadratische Funktionen &amp; Gleichungen</h1>
+<p>Zu jedem Thema liest du zuerst eine kurze Lernkarte und löst dann gleich die passenden Übungen. Bei jeder Übung kannst du dir Tipps holen. Am Ende zeigst du deiner Lehrkraft dein Ergebnis.</p>
+<div class="who">
+<label for="nm">Dein Name:</label>
+<input id="nm" autocomplete="name" placeholder="Vorname Nachname" maxlength="60">
+<div class="prog"><div class="bar"><i id="pbar"></i></div><b id="ptxt">0 %</b></div>
+<button class="resb" id="res" type="button">Ergebnis zeigen</button><span class="leave" id="leave" hidden></span><span class="save" id="saveSt"></span>
+</div>
+</div>
+</header>
+
+<style>
+main{padding:26px 0 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 0 18px;box-shadow:0 2px 0 var(--line)}
+.card h2{font-size:24px;margin-bottom:8px}
+.card h3{font-size:18px;margin:14px 0 6px}
+.kicker{color:var(--red);font-weight:600;font-size:14px;margin:0 0 2px}
+.rule{background:var(--soft);border-left:6px solid var(--blue);border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0}
+.steps{display:grid;grid-template-columns:auto auto 1fr;gap:4px 14px;align-items:baseline;margin:8px 0;font-size:18px}
+.steps .op{color:var(--red);font-weight:600}
+.steps .ex{color:var(--mute);font-size:15px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:720px){.duo{grid-template-columns:minmax(0,1fr)}}
+.fig{aspect-ratio:1/1;max-width:420px;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:12px}
+.fig svg{display:block;width:100%;height:100%}
+.ctl{display:flex;align-items:center;gap:12px;margin:8px 0}
+.ctl input[type=range]{flex:1;accent-color:var(--blue);min-height:44px}
+.ctl b{min-width:3.5em}
+.live{font-size:20px;font-weight:600;color:var(--blue)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--soft);margin:2px 4px 2px 0;font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.toc a{background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:focus-visible{outline:3px solid var(--blue)}
+.go{display:inline-block;margin-top:6px;background:var(--blue);color:light-dark(#fff,#0f1426);border-radius:12px;padding:12px 20px;text-decoration:none;font-weight:600}
+</style>
+<main class="wrap">
+
+<!-- ===================== LERNEN ===================== -->
+<section id="v-lernen" hidden>
+
+
+<article class="card" id="L1">
+<p class="kicker">Lernen</p>
+<h2>Lineare Gleichungen lösen</h2>
+<p>Ziel: <b>x steht allein</b> auf einer Seite. Was du auf einer Seite machst, machst du auch auf der anderen.</p>
+<div class="steps">
+<span class="m">2·x + 3 = 11</span><span class="op">| − 3</span><span class="ex">die +3 verschwindet</span>
+<span class="m">2·x = 8</span><span class="op">| : 2</span><span class="ex">das „mal 2“ verschwindet</span>
+<span class="m">x = 4</span><span></span><span class="ex">Probe: 2·4 + 3 = 11 ✓</span>
+</div>
+<div class="rule">Gegenteil-Regel: aus <b>+</b> wird <b>−</b>, aus <b>·</b> wird <b>:</b>. Steht x auf beiden Seiten, rechne zuerst „− x“ (oder „− 2·x“ …). Eine Klammer löst du zuerst auf: 2·(x + 3) = 2·x + 6.</div>
+</article>
+
+<article class="card" id="L2">
+<p class="kicker">Lernen</p>
+<h2>Die Gerade: y = m·x + b</h2>
+<div class="duo">
+<div>
+<p><b>b</b> ist der <b>y-Achsenabschnitt</b>: Dort schneidet die Gerade die y-Achse, im Punkt (0 | b).</p>
+<p><b>m</b> ist die <b>Steigung</b>: Gehe 1 nach rechts – dann gehst du m nach oben (bei negativem m nach unten). Das kleine Dreieck heißt <b>Steigungsdreieck</b>.</p>
+<div class="ctl"><label for="sm">m</label><input type="range" id="sm" min="-3" max="3" step="0.5" value="0.5"><b id="om"></b></div>
+<div class="ctl"><label for="sb">b</label><input type="range" id="sb" min="-4" max="4" step="1" value="1"><b id="ob"></b></div>
+<p class="live" id="lg"></p>
+<div class="rule">Punktprobe: Liegt P(4 | 3) auf y = 0,5·x + 1? Rechne 0,5·4 + 1 = 3 → ja, weil 3 = 3.</div>
+</div>
+<div class="fig" id="fg2"></div>
+</div>
+</article>
+
+<article class="card" id="L3">
+<p class="kicker">Lernen</p>
+<h2>Die Parabel: y = a·x²</h2>
+<div class="duo">
+<div>
+<p>Der Graph ist eine <b>Parabel</b>. Ihr Scheitelpunkt liegt bei <b>S(0 | 0)</b>. Die gestrichelte Kurve ist die Normalparabel y = x².</p>
+<div class="ctl"><label for="sa">a</label><input type="range" id="sa" min="-3" max="3" step="0.25" value="2"><b id="oa"></b></div>
+<p class="live" id="lp"></p>
+<p><span class="pill">a positiv → nach oben geöffnet</span><span class="pill">a negativ → nach unten geöffnet</span><span class="pill">Zahl größer als 1 → gestreckt (schmaler)</span><span class="pill">Zahl zwischen 0 und 1 → gestaucht (breiter)</span></p>
+</div>
+<div class="fig" id="fg3"></div>
+</div>
+</article>
+
+<article class="card" id="L4">
+<p class="kicker">Lernen</p>
+<h2>Linear oder quadratisch?</h2>
+<p>Schau auf den <b>höchsten Exponenten</b> (die Hochzahl) von x.</p>
+<div class="duo">
+<div class="rule"><b>Linear</b>: höchstens x¹ (einfach „x“). Graph: <b>Gerade</b>.<br><span class="m">y = 2·x − 1</span>, <span class="m">y = −x</span>, <span class="m">y = 5 + 3·x</span></div>
+<div class="rule" style="border-color:var(--red)"><b>Quadratisch</b>: x² kommt vor. Graph: <b>Parabel</b>.<br><span class="m">y = 4·x²</span>, <span class="m">y = x² + 1</span>, <span class="m">y = −0,5·x²</span></div>
+</div>
+</article>
+
+<article class="card" id="L5">
+<p class="kicker">Lernen</p>
+<h2>Rein quadratische Gleichungen: x² = d</h2>
+<p>Erst umformen, bis <span class="m">x² = d</span> dasteht. Dann entscheidet d:</p>
+<div class="duo">
+<div class="rule"><b>d positiv</b>: zwei Lösungen, x = √d und x = −√d. <br>Beispiel: x² = 25 → x = 5 oder x = −5</div>
+<div class="rule"><b>d = 0</b>: eine Lösung, x = 0.<br><b>d negativ</b>: keine Lösung, denn ein Quadrat ist nie negativ.</div>
+</div>
+<h3>Beispiel mit Umformen</h3>
+<div class="steps">
+<span class="m">2·x² − 8 = 42</span><span class="op">| + 8</span><span class="ex"></span>
+<span class="m">2·x² = 50</span><span class="op">| : 2</span><span class="ex"></span>
+<span class="m">x² = 25</span><span class="op">| √</span><span class="ex">Wurzel ziehen</span>
+<span class="m">x = 5 oder x = −5</span><span></span><span class="ex">beide prüfen: 2·25 − 8 = 42 ✓</span>
+</div>
+</article>
+
+<article class="card" id="L6">
+<p class="kicker">Lernen</p>
+<h2>Einsetzen, Punktprobe und a bestimmen</h2>
+<div class="duo">
+<div><h3>x ist gegeben → einsetzen</h3><p>y = 0,5·x², x = 6:<br><span class="m">y = 0,5 · 6² = 0,5 · 36 = 18</span></p><p><b>Erst quadrieren, dann malnehmen!</b> Auch bei negativen Zahlen: (−3)² = 9.</p></div>
+<div><h3>Punktprobe</h3><p>Liegt P(4 | 8) auf y = 0,5·x²?<br><span class="m">0,5 · 4² = 0,5 · 16 = 8</span> → stimmt mit y = 8 überein → <b>ja</b>.</p><p>Kommt etwas anderes heraus → <b>nein</b>.</p></div>
+</div>
+<h3>a bestimmen</h3>
+<p>Die Parabel y = a·x² geht durch P(2 | 20). Setze x und y ein: <span class="m">20 = a · 2² = a · 4</span> → teile durch 4 → <span class="m">a = 5</span>.</p>
+</article>
+<article class="card" id="L8">
+<p class="kicker">Lernen</p>
+<h2>Anwendungen: y ist gegeben → Gleichung lösen</h2>
+<p>Ist der y-Wert (Höhe, Weg, Fläche …) gegeben, stellst du eine Gleichung auf und löst sie wie bei x² = d.</p>
+<div class="steps">
+<span class="m">0,5·x² = 8</span><span class="op">| : 0,5</span><span class="ex">Zahl vor x² wegteilen</span>
+<span class="m">x² = 16</span><span class="op">| √</span><span class="ex">Wurzel ziehen</span>
+<span class="m">x = 4 oder x = −4</span><span></span><span class="ex"></span>
+</div>
+<div class="duo">
+<div class="rule"><b>Längen und Zeiten</b> sind nie negativ: Hier zählt nur die positive Lösung.</div>
+<div class="rule"><b>Breite und Mitte</b>: Ist etwas 10 m breit und liegt die Mitte bei x = 0, dann liegen die Ränder bei x = 5 und x = −5.</div>
+</div>
+</article>
+
+<article class="card" id="L7">
+<p class="kicker">Lernen</p>
+<h2>Textaufgaben mit einer Gleichung</h2>
+<p><i>Tim und Ela haben zusammen 30 €. Ela hat 6 € mehr als Tim.</i></p>
+<div class="steps">
+<span><b>1</b> Variable</span><span class="m">x = Tims Geld</span><span class="ex">dann hat Ela x + 6</span>
+<span><b>2</b> Gleichung</span><span class="m">x + x + 6 = 30</span><span class="ex">„zusammen“ heißt plus</span>
+<span><b>3</b> Lösen</span><span class="m">2·x + 6 = 30 → 2·x = 24 → x = 12</span><span></span>
+<span><b>4</b> Antwort</span><span>Tim hat 12 €, Ela hat 18 €.</span><span class="ex">Probe: 12 + 18 = 30 ✓</span>
+</div>
+</article>
+</section>
+
+<style>
+.task .q{margin:4px 0 10px}
+.parts{display:grid;gap:10px;margin:10px 0}
+.pt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 10px;border-radius:10px;background:var(--soft)}
+.pt .lb{flex:1 1 220px}
+.pt input,.pt select{min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);width:150px}
+.pt select{width:auto;max-width:100%}
+.pt input:focus,.pt select:focus{outline:3px solid var(--blue);outline-offset:1px}
+.pt.ok{background:light-dark(#e4f5ec,#123526)}.pt.ok input,.pt.ok select{border-color:var(--green)}
+.pt.no{background:light-dark(#fbe7e8,#3a1a1f)}.pt.no input,.pt.no select{border-color:var(--red)}
+.mk{width:1.6em;font-weight:700;text-align:center}.ok .mk{color:var(--green)}.no .mk{color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btns button{min-height:44px;border-radius:12px;padding:8px 18px;border:2px solid var(--blue);background:var(--card);color:var(--blue);font-weight:600;cursor:pointer}
+.btns button.pri{background:var(--blue);color:light-dark(#fff,#0f1426)}
+.btns button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hint{background:var(--gold);border-radius:10px;padding:10px 14px;margin-top:10px}
+.sol{background:var(--soft);border:2px dashed var(--blue);border-radius:10px;padding:10px 14px;margin-top:10px}
+.fb{margin-top:10px;font-weight:600}
+.fb.good{color:var(--green)}.fb.bad{color:var(--red)}
+.stat{float:right;font-size:14px;color:var(--mute)}
+.tbl{border-collapse:collapse;width:100%;margin:8px 0}
+.tbl th,.tbl td{border:1.5px solid var(--line);padding:6px 8px;text-align:center}
+.tbl input{width:80px;min-height:40px;text-align:center}
+.small{font-size:15px;color:var(--mute)}
+.done-badge{color:var(--green);font-weight:700}
+.learn{border-left:8px solid var(--blue);background:light-dark(#f6f8ff,#18214a)}
+.learn .kicker{color:var(--blue)}
+.c-ok{background:light-dark(#dff3e8,#143a29)!important}.c-mid{background:light-dark(#fff1c7,#3a3214)!important}.c-no{background:light-dark(#fbe3e4,#3a1a1f)!important}
+.ov{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,#000 55%,transparent);display:grid;place-items:center;padding:16px;overflow:auto}
+.ov[hidden]{display:none}
+.rc{background:var(--card);border:3px solid var(--blue);border-radius:18px;padding:22px 24px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto}
+.rc h2{font-size:26px;margin-bottom:6px}
+.rc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0}
+.rc dt{color:var(--mute)}.rc dd{margin:0;font-weight:600}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin:10px 0}
+.chips span{border-radius:8px;padding:4px 6px;font-size:14px;text-align:center;background:var(--soft)}
+.rcn{font-weight:700;color:var(--blue);margin:10px 0}
+.blk{font-size:clamp(22px,3vw,28px);margin:34px 0 14px;padding:10px 16px;background:var(--blue);color:light-dark(#fff,#0f1426);border-radius:12px}
+</style>
+<!-- ===================== ÜBEN ===================== -->
+<section id="v-ueben">
+<p class="card" style="padding:14px 18px">Trage oben deinen Namen ein. Schreibe Lösungen als Zahl, z. B. <b>2,5</b>. Mehrere Lösungen trennst du mit Semikolon: <b>4; −4</b>. Gibt es keine Lösung, schreibe <b>keine</b>.</p>
+<nav class="toc" aria-label="Teile">
+<a href="#top" data-to="blk-1">Teil A · Lineare Gleichungen <b id="bp1"></b></a>
+<a href="#top" data-to="blk-2">Teil B · Quadratische Funktionen <b id="bp2"></b></a>
+<a href="#top" data-to="blk-3">Teil C · Quadratische Gleichungen <b id="bp3"></b></a>
+</nav>
+<div id="flow"></div>
+</section>
+
+<div class="ov" id="ov" hidden><div class="rc" role="dialog" aria-modal="true" aria-labelledby="rch">
+<h2 id="rch">Mein Ergebnis</h2>
+<div id="rcb"></div>
+<p class="rcn">Zeige diese Karte deiner Lehrkraft.</p>
+<button class="resb" id="rcx" type="button" style="background:var(--blue);color:light-dark(#fff,#0f1426)">Schließen</button>
+</div></div>
+</main>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>{const r=Math.round(n*100)/100;return (r<0?'−':'')+String(Math.abs(r)).replace('.',',')};
+const num=s=>{s=String(s).trim().replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.');if(s===''||!/^[-+]?\d*\.?\d+$/.test(s))return NaN;return Number(s)};
+function solSet(s){
+  s=String(s).toLowerCase().replace(/[−–]/g,'-');
+  if(/kein/.test(s))return 'none';
+  s=s.replace(/x\s*_?\s*[12₁₂]/g,'x');
+  const out=[];const re=/(±|\+-|\+\/-)?\s*(-?\d+(?:[.,]\d+)?)/g;let m;
+  while((m=re.exec(s))){const v=Number(m[2].replace(',','.'));out.push(v);if(m[1])out.push(-v)}
+  return out.length?[...new Set(out.map(v=>Math.round(v*1000)/1000))].sort((a,b)=>a-b):null;
+}
+const sameSet=(a,b)=>a&&b&&a.length===b.length&&a.every((v,i)=>Math.abs(v-b[i])<1e-6);
+
+/* ---------- graph ---------- */
+let gid=0;
+function plot(el,o){
+  const W=360,H=360,id='c'+(++gid);
+  const sx=x=>(x-o.x0)/(o.x1-o.x0)*W,sy=y=>H-(y-o.y0)/(o.y1-o.y0)*H;
+  let g='';
+  for(let x=Math.ceil(o.x0);x<=o.x1;x++)g+=`<line x1="${sx(x)}" y1="0" x2="${sx(x)}" y2="${H}" stroke="var(--grid)" stroke-width="1"/>`;
+  for(let y=Math.ceil(o.y0);y<=o.y1;y++)g+=`<line x1="0" y1="${sy(y)}" x2="${W}" y2="${sy(y)}" stroke="var(--grid)" stroke-width="1"/>`;
+  g+=`<line x1="0" y1="${sy(0)}" x2="${W}" y2="${sy(0)}" stroke="var(--mute)" stroke-width="1.6"/><line x1="${sx(0)}" y1="0" x2="${sx(0)}" y2="${H}" stroke="var(--mute)" stroke-width="1.6"/>`;
+  g+=`<text x="${W-10}" y="${sy(0)-6}" font-size="13" fill="var(--mute)" text-anchor="end">x</text><text x="${sx(0)+6}" y="14" font-size="13" fill="var(--mute)">y</text>`;
+  const st=o.step||2;
+  for(let x=Math.ceil(o.x0/st)*st;x<=o.x1;x+=st)if(x)g+=`<text x="${sx(x)}" y="${sy(0)+15}" font-size="11" fill="var(--mute)" text-anchor="middle">${fmt(x)}</text>`;
+  for(let y=Math.ceil(o.y0/st)*st;y<=o.y1;y+=st)if(y)g+=`<text x="${sx(0)-5}" y="${sy(y)+4}" font-size="11" fill="var(--mute)" text-anchor="end">${fmt(y)}</text>`;
+  let c='';
+  for(const cv of o.curves){let d='';for(let i=0;i<=240;i++){const x=o.x0+(o.x1-o.x0)*i/240;d+=(i?'L':'M')+sx(x).toFixed(1)+','+sy(cv.f(x)).toFixed(1)}
+    c+=`<path d="${d}" fill="none" stroke="${cv.col}" stroke-width="${cv.w||3}" ${cv.dash?'stroke-dasharray="6 6"':''}/>`;}
+  c+=(o.extra?o.extra(sx,sy):'');
+  let lab='';for(const l of (o.labels||[]))lab+=`<circle cx="${sx(l.x)}" cy="${sy(l.y)}" r="13" fill="var(--card)" stroke="${l.col}" stroke-width="2"/><text x="${sx(l.x)}" y="${sy(l.y)+5}" font-size="14" font-weight="700" fill="${l.col}" text-anchor="middle">${l.t}</text>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.alt||'Graph')}"><defs><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath></defs>${g}<g clip-path="url(#${id})">${c}</g>${lab}</svg>`;
+}
+
+/* ---------- Lernen: Gerade ---------- */
+function drawLine(){
+  const m=+$('#sm').value,b=+$('#sb').value;
+  $('#om').textContent=fmt(m);$('#ob').textContent=fmt(b);
+  const bs=b===0?'':(b>0?' + '+fmt(b):' − '+fmt(-b));
+  $('#lg').textContent=`y = ${fmt(m)}·x${bs}`;
+  plot($('#fg2'),{x0:-6,x1:6,y0:-6,y1:6,alt:'Gerade y = m·x + b',curves:[{f:x=>m*x+b,col:'var(--blue)'}],
+    extra:(sx,sy)=>`<path d="M${sx(0)},${sy(b)} H${sx(1)} V${sy(b+m)}" fill="none" stroke="var(--red)" stroke-width="2.5"/><text x="${sx(.5)}" y="${sy(b)+(m>=0?16:-8)}" font-size="12" fill="var(--red)" text-anchor="middle">1</text><text x="${sx(1)+6}" y="${sy(b+m/2)+4}" font-size="12" fill="var(--red)">m</text><circle cx="${sx(0)}" cy="${sy(b)}" r="5" fill="var(--red)"/>`});
+}
+$('#sm').addEventListener('input',drawLine);$('#sb').addEventListener('input',drawLine);drawLine();
+
+/* ---------- Lernen: Parabel ---------- */
+function drawPar(){
+  const a=+$('#sa').value;$('#oa').textContent=fmt(a);
+  let t;
+  if(a===0)t='a = 0: y = 0 – das ist keine Parabel.';
+  else{const o=a>0?'nach oben geöffnet':'nach unten geöffnet',k=Math.abs(a),f=k>1?'gestreckt (schmaler)':k<1?'gestaucht (breiter)':'so breit wie die Normalparabel';t=`y = ${fmt(a)}·x²: ${o}, ${f}`}
+  $('#lp').textContent=t;
+  plot($('#fg3'),{x0:-6,x1:6,y0:-6,y1:6,alt:'Parabel y = a·x²',curves:[{f:x=>x*x,col:'var(--mute)',w:2,dash:1},{f:x=>a*x*x,col:'var(--red)'}],
+    extra:(sx,sy)=>`<circle cx="${sx(0)}" cy="${sy(0)}" r="5" fill="var(--blue)"/><text x="${sx(0)+8}" y="${sy(0)+(a<0?-8:18)}" font-size="13" fill="var(--blue)">S(0 | 0)</text>`});
+}
+$('#sa').addEventListener('input',drawPar);drawPar();
+
+/* ---------- Aufgaben ---------- */
+const OPEN=['nach oben geöffnet','nach unten geöffnet'],FORM=['gestreckt (schmaler)','gestaucht (breiter)'],LQ=['linear','quadratisch'],JN=['ja','nein'];
+const WORDS=['Gerade','Parabel','Steigung','y-Achsenabschnitt','Scheitelpunkt','Exponent'];
+const ALL=[
+{id:'u1',t:'Gleichungen lösen',l:'L1',q:'Löse die Gleichungen.',parts:[
+ {k:'n',lb:'a) 4·x = 28',a:7},{k:'n',lb:'b) x − 3 = 9',a:12},{k:'n',lb:'c) 3·x + 4 = 19',a:5},{k:'n',lb:'d) 5·x = 2·x + 12',a:4}],
+ h:['Ziel: x steht allein. Mache die Rechnung rückgängig: aus · wird :, aus − wird +.','c) Rechne erst auf beiden Seiten − 4. Dann steht 3·x = 15 da.','d) x steht auch rechts. Rechne auf beiden Seiten − 2·x. Dann bleibt 3·x = 12.'],
+ s:'a) 4·x = 28 | :4 → x = 7 · b) x − 3 = 9 | +3 → x = 12 · c) 3·x + 4 = 19 | −4 → 3·x = 15 | :3 → x = 5 · d) 5·x = 2·x + 12 | −2·x → 3·x = 12 | :3 → x = 4'},
+{id:'u2',t:'Wie sieht die Parabel aus?',l:'L3',q:'Wähle in jeder Zeile die Öffnung und die Form.',parts:[
+ {k:'s',lb:'a) y = 1,5·x² – Öffnung',o:OPEN,a:OPEN[0]},{k:'s',lb:'a) y = 1,5·x² – Form',o:FORM,a:FORM[0]},
+ {k:'s',lb:'b) y = −3·x² – Öffnung',o:OPEN,a:OPEN[1]},{k:'s',lb:'b) y = −3·x² – Form',o:FORM,a:FORM[0]},
+ {k:'s',lb:'c) y = 0,25·x² – Öffnung',o:OPEN,a:OPEN[0]},{k:'s',lb:'c) y = 0,25·x² – Form',o:FORM,a:FORM[1]},
+ {k:'s',lb:'d) y = −0,8·x² – Öffnung',o:OPEN,a:OPEN[1]},{k:'s',lb:'d) y = −0,8·x² – Form',o:FORM,a:FORM[1]}],
+ h:['Öffnung: Schau auf das Vorzeichen vor der Zahl. Plus → nach oben, minus → nach unten.','Form: Schau auf die Zahl ohne Vorzeichen. Größer als 1 → gestreckt (schmaler). Zwischen 0 und 1 → gestaucht (breiter).','Beispiel d) y = −0,8·x²: Minus → nach unten. 0,8 ist kleiner als 1 → gestaucht.'],
+ s:'a) oben, gestreckt · b) unten, gestreckt · c) oben, gestaucht · d) unten, gestaucht'},
+{id:'u3',t:'Linear oder quadratisch?',l:'L4',q:'Entscheide für jede Funktion.',parts:[
+ {k:'s',lb:'a) y = 4·x − 1',o:LQ,a:'linear'},{k:'s',lb:'b) y = 0,5·x²',o:LQ,a:'quadratisch'},{k:'s',lb:'c) y = x² − 3',o:LQ,a:'quadratisch'},{k:'s',lb:'d) y = −2·x',o:LQ,a:'linear'},{k:'s',lb:'e) y = 6 + 2·x',o:LQ,a:'linear'}],
+ h:['Suche die höchste Hochzahl (den Exponenten) von x.','Ein einfaches x hat die Hochzahl 1 → linear. Kommt x² vor → quadratisch.','Die Zahlen davor oder dahinter (wie 6 oder −1) sind egal.'],
+ s:'linear: a), d), e) · quadratisch: b), c)'},
+{id:'u4',t:'Fachbegriffe',l:'L2',q:'Wähle das passende Wort. Jedes Wort passt genau einmal.',parts:[
+ {k:'s',lb:'Der Graph von y = −2·x + 4 ist eine …',o:WORDS,a:'Gerade'},
+ {k:'s',lb:'Die Zahl −2 gibt die … an.',o:WORDS,a:'Steigung'},
+ {k:'s',lb:'Die 4 ist der …: Dort schneidet die Gerade die y-Achse.',o:WORDS,a:'y-Achsenabschnitt'},
+ {k:'s',lb:'Bei y = 3·x² ist der höchste … von x die 2.',o:WORDS,a:'Exponent'},
+ {k:'s',lb:'Der Graph von y = 3·x² ist eine …',o:WORDS,a:'Parabel'},
+ {k:'s',lb:'Ihr tiefster Punkt (0 | 0) heißt …',o:WORDS,a:'Scheitelpunkt'}],
+ h:['Gerade gehört zu linearen Funktionen, Parabel zu quadratischen.','In y = m·x + b: m ist die Steigung, b der y-Achsenabschnitt.','Die Hochzahl heißt Exponent. Der tiefste (oder höchste) Punkt einer Parabel heißt Scheitelpunkt.'],
+ s:'Gerade · Steigung · y-Achsenabschnitt · Exponent · Parabel · Scheitelpunkt'},
+{id:'u5',t:'Parabeln zuordnen',l:'L3',q:'Im Bild siehst du vier Parabeln. Ordne jeder Gleichung die Nummer zu.',fig:'par4',parts:[
+ {k:'s',lb:'y = 3·x²',o:['1','2','3','4'],a:'2'},{k:'s',lb:'y = 0,25·x²',o:['1','2','3','4'],a:'3'},{k:'s',lb:'y = −0,5·x²',o:['1','2','3','4'],a:'1'},{k:'s',lb:'y = −2·x²',o:['1','2','3','4'],a:'4'},
+ {k:'n',lb:'Gemeinsamer Scheitelpunkt S: x-Wert',a:0},{k:'n',lb:'Gemeinsamer Scheitelpunkt S: y-Wert',a:0}],
+ h:['Minus vor der Zahl → Parabel nach unten. Plus → nach oben.','Je größer die Zahl ohne Vorzeichen, desto schmaler die Parabel.','Setze x = 1 ein: Bei y = 3·x² ist y = 3. Welche Parabel geht durch (1 | 3)? Alle haben den Scheitelpunkt im Ursprung.'],
+ s:'y = 3·x² → 2 · y = 0,25·x² → 3 · y = −0,5·x² → 1 · y = −2·x² → 4 · S(0 | 0)'},
+{id:'u6',t:'x² = d im Kopf',l:'L5',q:'Gib alle Lösungen an. Gibt es keine, schreibe „keine“.',parts:[
+ {k:'set',lb:'a) x² = 49',a:[-7,7]},{k:'set',lb:'b) x² = −16',a:'none'},{k:'set',lb:'c) x² = 0',a:[0]},{k:'s',lb:'d) x² = 20 – wie viele Lösungen?',o:['0','1','2'],a:'2'}],
+ h:['Frage dich: Welche Zahl mal sich selbst ergibt 49? Denk auch an die negative Zahl.','Ein Quadrat ist nie negativ: (−4)·(−4) = +16. Also hat x² = −16 keine Lösung.','x² = 20: 20 ist positiv → zwei Lösungen, auch wenn √20 keine ganze Zahl ist.'],
+ s:'a) 7; −7 · b) keine · c) 0 · d) 2 Lösungen'},
+{id:'u7',t:'Wertetabelle',l:'L6',q:'Ergänze die Tabelle für y = 0,5·x und y = 0,02·x².',table:{head:['x','10','20','30','40','50'],rows:[['y = 0,5·x','5',{p:0},{p:1},{p:2},{p:3}],['y = 0,02·x²','2',{p:4},{p:5},{p:6},{p:7}]]},after:[8],parts:[
+ {k:'n',lb:'0,5·x bei x = 20',a:10},{k:'n',lb:'0,5·x bei x = 30',a:15},{k:'n',lb:'0,5·x bei x = 40',a:20},{k:'n',lb:'0,5·x bei x = 50',a:25},
+ {k:'n',lb:'0,02·x² bei x = 20',a:8},{k:'n',lb:'0,02·x² bei x = 30',a:18},{k:'n',lb:'0,02·x² bei x = 40',a:32},{k:'n',lb:'0,02·x² bei x = 50',a:50},
+ {k:'s',lb:'Welcher Graph ist eine Gerade?',o:['y = 0,5·x','y = 0,02·x²'],a:'y = 0,5·x'}],
+ h:['Setze x ein: 0,5 · 20 = 10.','Bei x² zuerst quadrieren: 20² = 400. Dann mal 0,02: 0,02 · 400 = 8.','30² = 900 → 0,02 · 900 = 18. Die Funktion ohne x² ist linear → Gerade.'],
+ s:'y = 0,5·x: 10; 15; 20; 25 · y = 0,02·x²: 8; 18; 32; 50 · Gerade: y = 0,5·x'},
+{id:'u8',t:'Die Skaterampe',l:'L6',q:'Der Querschnitt einer Halfpipe hat die Form y = 0,1·x² (x und y in Metern). Der tiefste Punkt liegt bei (0 | 0). Die Rampe ist 8 m breit.',parts:[
+ {k:'n',lb:'a) Wie weit ist jeder Rand von der Mitte entfernt? (in m)',a:4},{k:'n',lb:'b) Wie hoch ist die Rampe am Rand? (in m)',a:1.6},{k:'set',lb:'c) An welchen Stellen x ist die Rampe 0,9 m hoch?',a:[-3,3]}],
+ h:['a) Die Mitte teilt die Breite in zwei Hälften: 8 : 2.','b) Setze x = 4 ein: y = 0,1 · 4² = 0,1 · 16.','c) Gleichung: 0,1·x² = 0,9. Teile durch 0,1 → x² = 9.'],
+ s:'a) 4 m · b) 0,1 · 16 = 1,6 m · c) 0,1·x² = 0,9 → x² = 9 → x = 3 oder x = −3'},
+{id:'u9',t:'a bestimmen und Punktprobe',l:'L6',q:'Eine Parabel y = a·x² geht durch den Punkt P(3 | 18).',parts:[
+ {k:'n',lb:'a) Bestimme a.',a:2},{k:'s',lb:'b) Liegt Q(−2 | 8) auf der Parabel?',o:JN,a:'ja'},{k:'s',lb:'c) Liegt R(4 | 30) auf der Parabel?',o:JN,a:'nein'}],
+ h:['Setze x = 3 und y = 18 ein: 18 = a · 3².','18 = a · 9 → teile durch 9.','Punktprobe: Setze den x-Wert ein und vergleiche mit dem y-Wert. 2 · (−2)² = 2 · 4 = 8.'],
+ s:'a) 18 = a · 9 → a = 2 · b) 2 · 4 = 8 → ja · c) 2 · 16 = 32 ≠ 30 → nein'},
+{id:'u10',t:'Gleichungen umformen',l:'L5',q:'Bringe auf die Form x² = d und gib alle Lösungen an.',parts:[
+ {k:'set',lb:'a) 3·x² = 75',a:[-5,5]},{k:'set',lb:'b) x² + 11 = 47',a:[-6,6]},{k:'set',lb:'c) x² + 9 = 5',a:'none'},{k:'set',lb:'d) 2·x² − 7 = 25',a:[-4,4]}],
+ h:['Mache zuerst die Zahl weg, die mit + oder − bei x² steht. Dann die Zahl vor x² mit : .','b) x² + 11 = 47 | − 11 → x² = 36.','c) x² + 9 = 5 | − 9 → x² = −4. d) Erst + 7, dann : 2 → x² = 16.'],
+ s:'a) x² = 25 → ±5 · b) x² = 36 → ±6 · c) x² = −4 → keine Lösung · d) 2·x² = 32 → x² = 16 → ±4'},
+{id:'u11',t:'Freier Fall',l:'L6',q:'Für einen fallenden Gegenstand gilt ungefähr s = 5·t² (t in Sekunden, s in Metern).',parts:[
+ {k:'n',lb:'a) Ein Ball fällt 2 Sekunden lang. Wie viele Meter fällt er?',a:20},{k:'n',lb:'b) Ein Stein fällt von einer 45 m hohen Brücke. Nach wie vielen Sekunden ist er unten?',a:3}],
+ h:['a) Setze t = 2 ein: s = 5 · 2² = 5 · 4.','b) Gleichung: 5·t² = 45. Teile durch 5.','t² = 9 → t = 3. Die Lösung −3 passt nicht, denn eine Zeit ist nie negativ.'],
+ s:'a) 5 · 4 = 20 m · b) 5·t² = 45 → t² = 9 → t = 3 s'},
+{id:'u12',t:'Textaufgabe: Sticker',l:'L7',q:'Ali und Mia haben zusammen 52 Sticker. Mia hat 12 Sticker mehr als Ali.',parts:[
+ {k:'s',lb:'Variable: x ist …',o:['die Anzahl von Alis Stickern','die Anzahl aller Sticker','die 12 Sticker'],a:'die Anzahl von Alis Stickern'},
+ {k:'s',lb:'Gleichung',o:['x + 12 = 52','x + x + 12 = 52','2·x = 52 + 12'],a:'x + x + 12 = 52'},
+ {k:'n',lb:'Ali hat … Sticker',a:20},{k:'n',lb:'Mia hat … Sticker',a:32}],
+ h:['Ali hat x Sticker. Mia hat 12 mehr: x + 12.','„Zusammen“ heißt plus: x + (x + 12) = 52.','2·x + 12 = 52 | − 12 → 2·x = 40 | : 2 → x = 20.'],
+ s:'x = Alis Sticker · x + x + 12 = 52 → 2·x = 40 → x = 20 · Ali 20, Mia 32 (Probe 20 + 32 = 52)'},
+{id:'u13',t:'Die Gerade im Bild',l:'L2',q:'Lies aus dem Bild ab und rechne.',fig:'line',parts:[
+ {k:'n',lb:'a) y-Achsenabschnitt b',a:1},{k:'n',lb:'b) Steigung m',a:.5},{k:'s',lb:'c) Liegt P(8 | 5) auf der Geraden?',o:JN,a:'ja'},{k:'n',lb:'d) Berechne y für x = 10.',a:6}],
+ h:['b: An welcher Stelle schneidet die Gerade die y-Achse (die senkrechte Achse)?','m: Gehe 2 Kästchen nach rechts. Wie viele Kästchen geht die Gerade nach oben? m = hoch : rechts.','Die Gerade ist y = 0,5·x + 1. Punktprobe: 0,5 · 8 + 1 = ? Und für x = 10: 0,5 · 10 + 1.'],
+ s:'a) b = 1 · b) 2 nach rechts, 1 nach oben → m = 0,5 · c) 0,5·8 + 1 = 5 → ja · d) 0,5·10 + 1 = 6'}
+,
+{id:'n1',t:'Gleichungen mit x auf beiden Seiten',l:'L1',q:'Löse die Gleichungen.',parts:[
+ {k:'n',lb:'a) 6·x − 5 = 25',a:5},{k:'n',lb:'b) 7·x = 3·x + 20',a:5},{k:'n',lb:'c) 2·(x + 3) = 14',a:4},{k:'n',lb:'d) 10 − x = 4',a:6}],
+ h:['a) Erst + 5, dann : 6.','b) Rechne auf beiden Seiten − 3·x. Dann steht 4·x = 20 da.','c) Klammer auflösen: 2·x + 6 = 14. d) Rechne + x und − 4: 6 = x.'],
+ s:'a) 6·x = 30 → x = 5 · b) 4·x = 20 → x = 5 · c) 2·x + 6 = 14 → 2·x = 8 → x = 4 · d) 10 − x = 4 | + x | − 4 → x = 6'},
+{id:'n2',t:'Textaufgabe: Handyvertrag',l:'L7',q:'Ein Handyvertrag kostet 5 € Grundgebühr im Monat und 2 € für jedes zusätzliche GB. Lena bezahlt in einem Monat 17 €.',parts:[
+ {k:'s',lb:'Welche Gleichung passt? (x = Anzahl der GB)',o:['2·x = 17','5 + 2·x = 17','5·x + 2 = 17'],a:'5 + 2·x = 17'},
+ {k:'n',lb:'Wie viele GB hat Lena zusätzlich gebucht?',a:6}],
+ h:['Die 5 € zahlt man immer. Für jedes GB kommen 2 € dazu: 2·x.','Gesamtpreis = Grundgebühr + 2·x = 17.','5 + 2·x = 17 | − 5 → 2·x = 12 | : 2.'],
+ s:'5 + 2·x = 17 → 2·x = 12 → x = 6 GB'},
+{id:'n3',t:'Zahlenrätsel',l:'L7',q:'Stelle jeweils eine Gleichung auf und löse sie.',parts:[
+ {k:'n',lb:'a) Addiert man zum Dreifachen einer Zahl 8, erhält man 35. Die Zahl ist …',a:9},
+ {k:'n',lb:'b) Die zweite Zahl ist doppelt so groß wie die erste. Zusammen ergeben sie 36. Die erste Zahl ist …',a:12},
+ {k:'n',lb:'b) Die zweite Zahl ist …',a:24}],
+ h:['a) „Das Dreifache einer Zahl“ = 3·x. Dazu 8: 3·x + 8 = 35.','b) Erste Zahl x, zweite Zahl 2·x. Zusammen: x + 2·x = 36.','x + 2·x = 3·x. Also 3·x = 36 → x = 12.'],
+ s:'a) 3·x + 8 = 35 → 3·x = 27 → x = 9 · b) x + 2·x = 36 → 3·x = 36 → x = 12, zweite Zahl 24'},
+{id:'n4',t:'Gerade aus der Gleichung',l:'L2',q:'Betrachte die Gerade y = −2·x + 3.',parts:[
+ {k:'n',lb:'a) Steigung m',a:-2},{k:'n',lb:'b) y-Achsenabschnitt b',a:3},{k:'s',lb:'c) Liegt A(2 | −1) auf der Geraden?',o:JN,a:'ja'},{k:'n',lb:'d) Berechne y für x = 5.',a:-7}],
+ h:['In y = m·x + b steht m vor dem x, b ist die Zahl allein.','Punktprobe: Setze x = 2 ein: −2·2 + 3 = ?','d) −2·5 + 3 = −10 + 3.'],
+ s:'a) m = −2 · b) b = 3 · c) −4 + 3 = −1 → ja · d) −10 + 3 = −7'},
+{id:'n5',t:'Wertetabelle einer Geraden',l:'L2',q:'Ergänze die Wertetabelle für y = 3·x − 2.',
+ table:{head:['x','0','1','2','3','4'],rows:[['y = 3·x − 2','−2',{p:0},{p:1},{p:2},{p:3}]]},after:[4,5],parts:[
+ {k:'n',lb:'y bei x = 1',a:1},{k:'n',lb:'y bei x = 2',a:4},{k:'n',lb:'y bei x = 3',a:7},{k:'n',lb:'y bei x = 4',a:10},
+ {k:'s',lb:'Der Graph ist eine …',o:['Gerade','Parabel'],a:'Gerade'},{k:'n',lb:'Um wie viel wird y größer, wenn x um 1 größer wird?',a:3}],
+ h:['Setze x ein: 3·1 − 2 = 1.','3·2 − 2 = 4, 3·3 − 2 = 7 …','y wird immer um 3 größer – das ist die Steigung m = 3.'],
+ s:'1; 4; 7; 10 · Gerade · y wächst um 3 (m = 3)'},
+{id:'n6',t:'Welche Gleichung passt?',l:'L3',q:'Wähle zu jeder Beschreibung die passende Funktion.',parts:[
+ {k:'s',lb:'nach unten geöffnet, schmaler als die Normalparabel',o:['y = 3·x²','y = −3·x²','y = 0,3·x²','y = −0,3·x²'],a:'y = −3·x²'},
+ {k:'s',lb:'nach oben geöffnet, breiter als die Normalparabel',o:['y = 3·x²','y = −3·x²','y = 0,3·x²','y = −0,3·x²'],a:'y = 0,3·x²'},
+ {k:'s',lb:'nach oben geöffnet, schmaler als die Normalparabel',o:['y = 3·x²','y = −3·x²','y = 0,3·x²','y = −0,3·x²'],a:'y = 3·x²'},
+ {k:'s',lb:'nach unten geöffnet, breiter als die Normalparabel',o:['y = 3·x²','y = −3·x²','y = 0,3·x²','y = −0,3·x²'],a:'y = −0,3·x²'}],
+ h:['Nach unten → Minuszeichen vor der Zahl.','Schmaler → Zahl größer als 1 (hier 3). Breiter → Zahl zwischen 0 und 1 (hier 0,3).','Beispiel: nach unten und schmaler → Minus und 3 → y = −3·x².'],
+ s:'y = −3·x² · y = 0,3·x² · y = 3·x² · y = −0,3·x²'},
+{id:'n7',t:'Wertetabelle einer Parabel',l:'L6',q:'Ergänze die Tabelle. Achtung: Auch negative Zahlen werden beim Quadrieren positiv.',
+ table:{head:['x','−2','−1','0','1','2'],rows:[['y = x²',{p:0},{p:1},'0',{p:2},{p:3}],['y = −0,5·x²',{p:4},{p:5},'0',{p:6},{p:7}]]},after:[8],parts:[
+ {k:'n',lb:'x² bei x = −2',a:4},{k:'n',lb:'x² bei x = −1',a:1},{k:'n',lb:'x² bei x = 1',a:1},{k:'n',lb:'x² bei x = 2',a:4},
+ {k:'n',lb:'−0,5·x² bei x = −2',a:-2},{k:'n',lb:'−0,5·x² bei x = −1',a:-.5},{k:'n',lb:'−0,5·x² bei x = 1',a:-.5},{k:'n',lb:'−0,5·x² bei x = 2',a:-2},
+ {k:'s',lb:'Scheitelpunkt beider Parabeln',o:['S(0 | 0)','S(1 | 1)','S(0 | 1)'],a:'S(0 | 0)'}],
+ h:['(−2)² = (−2)·(−2) = 4. Minus mal minus ergibt plus.','Erst quadrieren, dann mal −0,5: (−2)² = 4 → −0,5·4 = −2.','(−1)² = 1 → −0,5·1 = −0,5. Beide Parabeln gehen durch (0 | 0).'],
+ s:'y = x²: 4; 1; 0; 1; 4 · y = −0,5·x²: −2; −0,5; 0; −0,5; −2 · S(0 | 0)'},
+{id:'n8',t:'Punktprobe bei der Parabel',l:'L6',q:'Liegen die Punkte auf der Parabel y = 0,5·x²?',parts:[
+ {k:'s',lb:'A(4 | 8)',o:JN,a:'ja'},{k:'s',lb:'B(−2 | −2)',o:JN,a:'nein'},{k:'s',lb:'C(6 | 18)',o:JN,a:'ja'},{k:'s',lb:'D(3 | 5)',o:JN,a:'nein'}],
+ h:['Setze den x-Wert ein und rechne y aus. Stimmt das Ergebnis mit dem y-Wert des Punktes überein?','A: 0,5·4² = 0,5·16 = 8.','B: 0,5·(−2)² = 0,5·4 = 2, nicht −2. D: 0,5·9 = 4,5.'],
+ s:'A: 8 → ja · B: 2 ≠ −2 → nein · C: 0,5·36 = 18 → ja · D: 4,5 ≠ 5 → nein'},
+{id:'n9',t:'a bestimmen – zweite Runde',l:'L6',q:'Die Parabeln haben die Form y = a·x².',parts:[
+ {k:'n',lb:'a) Die Parabel geht durch P(2 | −12). a = …',a:-3},
+ {k:'s',lb:'b) Ist diese Parabel nach oben oder nach unten geöffnet?',o:OPEN,a:OPEN[1]},
+ {k:'n',lb:'c) Eine andere Parabel geht durch Q(4 | 4). a = …',a:.25},
+ {k:'s',lb:'d) Ist die Parabel aus c) gestreckt oder gestaucht?',o:FORM,a:FORM[1]}],
+ h:['Setze ein: −12 = a · 2² = a · 4.','−12 : 4 = −3. Negatives a → nach unten.','c) 4 = a · 16 → a = 4 : 16 = 0,25. 0,25 ist kleiner als 1 → gestaucht.'],
+ s:'a) a = −3 · b) nach unten · c) a = 0,25 · d) gestaucht'},
+{id:'n10',t:'x² = d im Kopf – zweite Runde',l:'L5',q:'Gib alle Lösungen an. Gibt es keine, schreibe „keine“.',parts:[
+ {k:'set',lb:'a) x² = 121',a:[-11,11]},{k:'set',lb:'b) x² = 1',a:[-1,1]},{k:'set',lb:'c) x² = −25',a:'none'},{k:'set',lb:'d) x² = 0,25',a:[-.5,.5]}],
+ h:['11 · 11 = 121. Vergiss die negative Lösung nicht.','Ein Quadrat ist nie negativ.','d) 0,5 · 0,5 = 0,25.'],
+ s:'a) 11; −11 · b) 1; −1 · c) keine · d) 0,5; −0,5'},
+{id:'n11',t:'Gleichungen umformen – zweite Runde',l:'L5',q:'Bringe auf die Form x² = d und gib alle Lösungen an.',parts:[
+ {k:'set',lb:'a) 5·x² = 20',a:[-2,2]},{k:'set',lb:'b) x² − 30 = 34',a:[-8,8]},{k:'set',lb:'c) 4·x² + 3 = 3',a:[0]},{k:'set',lb:'d) 0,5·x² = 18',a:[-6,6]},{k:'set',lb:'e) −2·x² = 8',a:'none'}],
+ h:['Erst die Zahl mit + oder − wegrechnen, dann durch die Zahl vor x² teilen.','b) + 30 → x² = 64. c) − 3 → 4·x² = 0 → x² = 0.','d) : 0,5 (oder · 2) → x² = 36. e) : (−2) → x² = −4.'],
+ s:'a) x² = 4 → ±2 · b) x² = 64 → ±8 · c) x² = 0 → 0 · d) x² = 36 → ±6 · e) x² = −4 → keine'},
+{id:'n12',t:'Wie viele Lösungen? (ohne Rechnen)',l:'L5',q:'Bringe in Gedanken auf die Form x² = d und entscheide.',parts:[
+ {k:'s',lb:'a) x² = 7',o:['0','1','2'],a:'2'},{k:'s',lb:'b) x² + 5 = 5',o:['0','1','2'],a:'1'},{k:'s',lb:'c) x² + 1 = 0',o:['0','1','2'],a:'0'},{k:'s',lb:'d) 3·x² = −12',o:['0','1','2'],a:'0'},{k:'s',lb:'e) x² − 2 = 0',o:['0','1','2'],a:'2'}],
+ h:['d positiv → 2 Lösungen, d = 0 → 1 Lösung, d negativ → keine.','b) − 5 → x² = 0. c) − 1 → x² = −1.','d) : 3 → x² = −4. e) + 2 → x² = 2.'],
+ s:'a) 2 · b) 1 · c) 0 · d) 0 · e) 2'},
+{id:'n13',t:'Flächen',l:'L6',q:'Stelle eine Gleichung auf. Längen sind immer positiv.',parts:[
+ {k:'n',lb:'a) Ein Quadrat hat 81 cm² Fläche. Seitenlänge in cm:',a:9},
+ {k:'n',lb:'b) Ein Rechteck ist doppelt so lang wie breit und hat 50 m² Fläche. Breite in m:',a:5},
+ {k:'n',lb:'b) Länge in m:',a:10}],
+ h:['a) Seite · Seite = 81 → x² = 81.','b) Breite x, Länge 2·x. Fläche: x · 2·x = 2·x² = 50.','2·x² = 50 → x² = 25 → x = 5. Die Länge ist 2·5.'],
+ s:'a) x² = 81 → 9 cm · b) 2·x² = 50 → x² = 25 → Breite 5 m, Länge 10 m'},
+{id:'n14',t:'Die Satellitenschüssel',l:'L6',q:'Der Querschnitt einer Satellitenschüssel hat die Form y = 0,25·x² (x und y in cm). Der tiefste Punkt liegt bei (0 | 0). Die Schüssel ist 12 cm breit.',parts:[
+ {k:'n',lb:'a) Wie weit ist der Rand von der Mitte entfernt? (cm)',a:6},{k:'n',lb:'b) Wie tief ist die Schüssel? (y am Rand, in cm)',a:9},{k:'set',lb:'c) An welchen Stellen x ist die Schüssel 4 cm hoch?',a:[-4,4]}],
+ h:['a) Die Hälfte der Breite.','b) Setze x = 6 ein: 0,25 · 6² = 0,25 · 36.','c) 0,25·x² = 4 | : 0,25 → x² = 16.'],
+ s:'a) 6 cm · b) 0,25·36 = 9 cm · c) x² = 16 → x = 4 oder x = −4'},
+{id:'n15',t:'Fallen auf dem Mond',l:'L6',q:'Auf dem Mond fällt alles langsamer. Dort gilt ungefähr s = 0,8·t² (t in Sekunden, s in Metern).',parts:[
+ {k:'n',lb:'a) Ein Stein fällt 5 Sekunden lang. Fallweg in m:',a:20},{k:'n',lb:'b) Wie lange dauert ein Fall von 7,2 m? (in s)',a:3}],
+ h:['a) 0,8 · 5² = 0,8 · 25.','b) 0,8·t² = 7,2 | : 0,8.','t² = 9 → t = 3. Eine Zeit ist nie negativ.'],
+ s:'a) 0,8·25 = 20 m · b) t² = 9 → t = 3 s'},
+];
+const TOP=[{b:1,l:'L1',ids:['u1','n1']},{b:1,l:'L2',ids:['n4','n5','u13']},{b:1,l:'L7',ids:['n2','n3','u12']},
+ {b:2,l:'L4',ids:['u3']},{b:2,l:'L3',ids:['u2','n6','u5','u4']},{b:2,l:'L6',ids:['n7','u7','n8','u9','n9']},
+ {b:3,l:'L5',ids:['u6','n10','n12','u10','n11']},{b:3,l:'L8',ids:['n13','u8','n14','u11','n15']}];
+const T=[];for(const tp of TOP)for(const id of tp.ids){const t=ALL.find(x=>x.id===id);t.b=tp.b;t.l=tp.l;T.push(t)}
+const BL={1:'Teil A · Lineare Gleichungen und Geraden',2:'Teil B · Quadratische Funktionen',3:'Teil C · Quadratische Gleichungen und Anwendungen'};
+
+/* ---------- state ---------- */
+const KEY='ka2-ueben-v1';
+let S={name:'',t:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.t)S=r}catch(e){}
+const st=id=>S.t[id]||(S.t[id]={v:{},ok:{},att:0,hints:0,sol:false,done:false,first:false});
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- render tasks ---------- */
+function partHTML(tk,p,i){
+  const s=st(tk.id),v=s.v[i]??'',cls=s.ok[i]===true?'ok':s.ok[i]===false?'no':'',mk=s.ok[i]===true?'✓':s.ok[i]===false?'✗':'';
+  const fid=`${tk.id}-${i}`;
+  let ctl;
+  if(p.k==='s')ctl=`<select id="${fid}" data-t="${tk.id}" data-i="${i}"><option value="">– wählen –</option>${p.o.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  else ctl=`<input id="${fid}" data-t="${tk.id}" data-i="${i}" inputmode="${p.k==='n'?'decimal':'text'}" autocomplete="off" value="${esc(v)}" placeholder="${p.k==='set'?'z. B. 3; −3':'Zahl'}">`;
+  return `<div class="pt ${cls}"><label class="lb" for="${fid}">${esc(p.lb)}</label>${ctl}<span class="mk" aria-live="polite">${mk}</span></div>`;
+}
+function tableHTML(tk){
+  const s=st(tk.id),cell=c=>{if(typeof c!=='object')return `<td>${esc(c)}</td>`;const i=c.p,v=s.v[i]??'',k=s.ok[i]===true?'ok':s.ok[i]===false?'no':'';return `<td class="pt ${k}" style="display:table-cell"><input id="${tk.id}-${i}" aria-label="${esc(tk.parts[i].lb)}" data-t="${tk.id}" data-i="${i}" inputmode="decimal" autocomplete="off" value="${esc(v)}"></td>`};
+  return `<div style="overflow-x:auto"><table class="tbl"><tr>${tk.table.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${tk.table.rows.map(r=>`<tr><th>${esc(r[0])}</th>${r.slice(1).map(cell).join('')}</tr>`).join('')}</table></div>
+  <div class="parts">${(tk.after||[]).map(i=>partHTML(tk,tk.parts[i],i)).join('')}</div>`;
+}
+function taskHTML(tk,n){
+  const s=st(tk.id);
+  const parts=tk.table?tableHTML(tk):`<div class="parts">${tk.parts.map((p,i)=>partHTML(tk,p,i)).join('')}</div>`;
+  const hints=tk.h.slice(0,s.hints).map((h,i)=>`<div class="hint"><b>Tipp ${i+1}:</b> ${esc(h)}</div>`).join('');
+  const canMore=s.hints<tk.h.length;
+  const showSolBtn=!s.done&&!s.sol&&(s.att>=2||s.hints>=tk.h.length);
+  const ok=Object.values(s.ok).filter(x=>x===true).length;
+  return `<article class="card task" id="${tk.id}">
+  <span class="stat">${s.done?'<span class="done-badge">✓ geschafft</span>':s.att?`${ok}/${tk.parts.length} richtig`:''}</span>
+  <p class="kicker">Übung ${n} · <a href="#top" data-to="${tk.l}" style="color:inherit">Lernkarte nochmal lesen</a></p>
+  <h2>${esc(tk.t)}</h2><p class="q">${esc(tk.q)}</p>
+  ${tk.fig?`<div class="fig" id="fig-${tk.id}" style="max-width:380px"></div>`:''}
+  ${parts}
+  <div class="btns"><button class="pri" data-act="check" data-t="${tk.id}">Prüfen</button>
+  ${canMore?`<button data-act="hint" data-t="${tk.id}">${s.hints===0?'Tipp':'Weiterer Tipp'}</button>`:''}
+  ${showSolBtn?`<button data-act="sol" data-t="${tk.id}">Lösung zeigen</button>`:''}</div>
+  <p class="fb ${s.done?'good':s.att?'bad':''}" aria-live="polite">${s.done?(s.first?'Super, alles beim ersten Versuch richtig!':'Richtig! Gut gemacht.'):s.att?'Noch nicht alles richtig. Ändere die rot markierten Felder oder hol dir einen Tipp.':''}</p>
+  ${hints}${s.sol?`<div class="sol"><b>Lösung:</b> ${esc(tk.s)}</div>`:''}
+  </article>`;
+}
+function drawFigs(){
+  const f5=$('#fig-u5');if(f5)plot(f5,{x0:-4,x1:4,y0:-6,y1:6,alt:'Vier Parabeln mit den Nummern 1 bis 4',curves:[{f:x=>-.5*x*x,col:'var(--blue)'},{f:x=>3*x*x,col:'var(--red)'},{f:x=>.25*x*x,col:'var(--green)'},{f:x=>-2*x*x,col:'var(--mute)'}],
+    labels:[{x:3.2,y:-5.1,t:'1',col:'var(--blue)'},{x:1.3,y:5.07,t:'2',col:'var(--red)'},{x:3.4,y:2.89,t:'3',col:'var(--green)'},{x:-1.35,y:-3.65,t:'4',col:'var(--mute)'}]});
+  const f13=$('#fig-u13');if(f13)plot(f13,{x0:-2,x1:8,y0:-2,y1:8,step:1,alt:'Eine Gerade im Koordinatensystem',curves:[{f:x=>.5*x+1,col:'var(--blue)'}]});
+}
+function buildFlow(){
+  const flow=$('#flow');let cur=0;
+  TOP.forEach((tp,k)=>{
+    if(tp.b!==cur){cur=tp.b;const h=document.createElement('h2');h.className='blk';h.id='blk-'+cur;h.textContent=BL[cur];flow.appendChild(h)}
+    const art=document.getElementById(tp.l);art.classList.add('learn');art.querySelector('.kicker').textContent=`Thema ${k+1} · Erst lernen`;flow.appendChild(art);
+    const box=document.createElement('div');box.id='tl-'+tp.l;flow.appendChild(box);
+  });
+}
+function renderTasks(){TOP.forEach(tp=>{document.getElementById('tl-'+tp.l).innerHTML=tp.ids.map(id=>{const i=T.findIndex(t=>t.id===id);return taskHTML(T[i],i+1)}).join('')});drawFigs()}
+function rerender(id){const i=T.findIndex(t=>t.id===id),el=document.getElementById(id);el.outerHTML=taskHTML(T[i],i+1);drawFigs()}
+
+function check(tk){
+  const s=st(tk.id);s.att++;
+  tk.parts.forEach((p,i)=>{const v=s.v[i]??'';let ok=false;
+    if(p.k==='s')ok=v===p.a;
+    else if(p.k==='n'){const x=num(v);ok=!isNaN(x)&&Math.abs(x-p.a)<1e-6}
+    else{const g=solSet(v);ok=p.a==='none'?g==='none':Array.isArray(g)&&sameSet(g,[...p.a].sort((a,b)=>a-b))}
+    s.ok[i]=ok});
+  const all=tk.parts.every((p,i)=>s.ok[i]);
+  if(all&&!s.done){s.done=true;s.first=s.att===1&&s.hints===0&&!s.sol}
+  if(!all)s.done=false;
+  commit();rerender(tk.id);
+}
+$('#flow').addEventListener('input',e=>{const t=e.target.dataset.t;if(!t)return;st(t).v[e.target.dataset.i]=e.target.value;saveLocal()});
+$('#flow').addEventListener('change',e=>{const t=e.target.dataset.t;if(!t)return;st(t).v[e.target.dataset.i]=e.target.value;saveLocal()});
+$('#flow').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const tk=T.find(t=>t.id===b.dataset.t),s=st(tk.id);
+  if(b.dataset.act==='check'){check(tk)}
+  else if(b.dataset.act==='hint'){s.hints=Math.min(tk.h.length,s.hints+1);commit();rerender(tk.id)}
+  else{s.sol=true;commit();rerender(tk.id)}
+  const el=document.getElementById(tk.id);el&&el.querySelector('button[data-act]')?.focus()});
+$('#flow').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[data-t]')){e.preventDefault();document.querySelector(`#${e.target.dataset.t} button[data-act=check]`).click()}});
+
+/* ---------- summary & progress ---------- */
+function summary(){
+  const tasks={};let ok=0,tot=0;
+  for(const tk of T){const s=st(tk.id),o=tk.parts.filter((p,i)=>s.ok[i]===true).length;ok+=o;tot+=tk.parts.length;
+    tasks[tk.id]={ok:o,of:tk.parts.length,att:s.att,hints:s.hints,sol:s.sol,done:s.done}}
+  return {name:S.name.trim().slice(0,60),ok,tot,tasks,updated:Date.now()};
+}
+function progress(){const m=summary(),p=Math.round(m.ok/m.tot*100);$('#pbar').style.width=p+'%';$('#ptxt').textContent=p+' %';for(const b of [1,2,3]){const ts=T.filter(t=>t.b===b);$('#bp'+b).textContent=`· ${ts.filter(t=>st(t.id).done).length}/${ts.length} geschafft`}}
+function commit(){saveLocal();progress()}
+/* ---------- name ---------- */
+$('#nm').value=S.name;
+$('#nm').addEventListener('change',()=>{S.name=$('#nm').value.trim();commit()});
+
+const setSave=t=>{$('#saveSt').textContent=t};
+/* ---------- Seite verlassen ---------- */
+S.leave=S.leave||0;
+const showLeave=()=>{const l=$('#leave');l.hidden=!S.leave;l.textContent=`Seite verlassen: ${S.leave}×`};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){S.leave=(S.leave||0)+1;saveLocal();showLeave()}});
+/* ---------- Ergebnis-Karte ---------- */
+function openResult(){
+  if(!S.name.trim()){$('#nm').focus();setSave('Bitte trage zuerst deinen Namen ein.');return}
+  setSave('');
+  const m=summary(),p=Math.round(m.ok/m.tot*100),now=new Date();
+  const part=b=>{const ts=T.filter(t=>t.b===b);return `${ts.filter(t=>st(t.id).done).length} von ${ts.length} Übungen`};
+  const hints=T.reduce((a,t)=>a+st(t.id).hints,0),sols=T.filter(t=>st(t.id).sol).length;
+  const chips=T.map((t,i)=>{const r=m.tasks[t.id],c=r.done?'c-ok':r.ok?'c-mid':r.att?'c-no':'';const txt=r.done?'✓':r.att?`${r.ok}/${r.of}`:'–';return `<span class="${c}">Ü${i+1}: ${txt}</span>`}).join('');
+  $('#rcb').innerHTML=`<dl>
+  <dt>Name</dt><dd>${esc(m.name)}</dd>
+  <dt>Zeit</dt><dd>${now.toLocaleDateString('de-DE')}, ${now.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr</dd>
+  <dt>Gesamt</dt><dd>${m.ok} von ${m.tot} Teilaufgaben richtig (${p} %)</dd>
+  <dt>Teil A</dt><dd>${part(1)} geschafft</dd>
+  <dt>Teil B</dt><dd>${part(2)} geschafft</dd>
+  <dt>Teil C</dt><dd>${part(3)} geschafft</dd>
+  <dt>Tipps</dt><dd>${hints} genutzt</dd>
+  <dt>Lösungen</dt><dd>${sols}-mal angesehen</dd>
+  <dt>Seite verlassen</dt><dd>${S.leave||0}-mal</dd></dl>
+  <div class="chips">${chips}</div>
+  <p class="small">✓ = alles richtig · 3/4 = teilweise richtig · – = noch nicht bearbeitet</p>`;
+  $('#ov').hidden=false;$('#rcx').focus();
+}
+$('#res').addEventListener('click',openResult);
+$('#rcx').addEventListener('click',()=>{$('#ov').hidden=true;$('#res').focus()});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov'){$('#ov').hidden=true}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden){$('#ov').hidden=true}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-to]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.to)?.scrollIntoView({behavior:'smooth'})});
+showLeave();
+buildFlow();renderTasks();progress();
+}
+</script>
+</body>
+</html>
